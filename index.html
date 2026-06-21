@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Father's Day ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#000;
+color:white;
+overflow-x:hidden;
+}
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:linear-gradient(135deg,#000,#3d0000,#000);
+position:relative;
+overflow:hidden;
+}
+
+.hero h1{
+font-size:4rem;
+color:#ff3b3b;
+text-shadow:0 0 20px red;
+animation:glow 2s infinite alternate;
+}
+
+.hero h2{
+margin-top:15px;
+font-size:1.8rem;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px red; }
+to{ text-shadow:0 0 35px red; }
+}
+
+.btn{
+margin-top:30px;
+padding:15px 35px;
+background:#ff0000;
+border:none;
+border-radius:50px;
+font-size:20px;
+color:white;
+cursor:pointer;
+transition:.4s;
+}
+
+.btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px red;
+}
+
+.memory{
+padding:80px 20px;
+text-align:center;
+}
+
+.memory h2{
+font-size:3rem;
+color:#ff4d4d;
+margin-bottom:40px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+max-width:1200px;
+margin:auto;
+}
+
+.gallery img{
+width:100%;
+height:350px;
+object-fit:cover;
+border-radius:20px;
+border:3px solid #ff3b3b;
+box-shadow:0 0 25px rgba(255,0,0,.4);
+transition:.5s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+.letter{
+padding:80px 20px;
+max-width:900px;
+margin:auto;
+text-align:center;
+}
+
+.letter h2{
+font-size:3rem;
+color:#ff4d4d;
+margin-bottom:30px;
+}
+
+.letter p{
+font-size:1.3rem;
+line-height:2;
+}
+
+.special{
+padding:60px 20px;
+text-align:center;
+}
+
+.special button{
+padding:18px 40px;
+font-size:22px;
+background:red;
+color:white;
+border:none;
+border-radius:50px;
+cursor:pointer;
+}
+
+footer{
+padding:50px;
+text-align:center;
+font-size:22px;
+color:#ff6666;
+}
+
+.heart{
+position:fixed;
+font-size:25px;
+pointer-events:none;
+animation:float 5s linear forwards;
+z-index:9999;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+#surpriseMessage{
+display:none;
+margin-top:30px;
+font-size:30px;
+color:#ff4d4d;
+animation:pop 1s ease;
+}
+
+@keyframes pop{
+from{
+transform:scale(0);
+}
+to{
+transform:scale(1);
+}
+}
+
+.music{
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+
+<h1>❤️ Happy Father's Day ❤️</h1>
+
+<h2>To The Best Dad In The World</h2>
+
+<h2>Narayana ❤️</h2>
+
+<div class="music">
+<audio controls loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<button class="btn" onclick="document.getElementById('letter').scrollIntoView()">
+Open My Heart ❤️
+</button>
+
+</section>
+
+<section class="memory">
+
+<h2>📸 Our Beautiful Memories</h2>
+
+<div class="gallery">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+<img src="photo4.jpg">
+<img src="photo5.jpg">
+</div>
+
+</section>
+
+<section class="letter" id="letter">
+
+<h2>💌 A Letter To My Dad</h2>
+
+<p id="typing"></p>
+
+</section>
+
+<section class="special">
+
+<button onclick="surprise()">
+🎁 Click For A Surprise Dad
+</button>
+
+<div id="surpriseMessage">
+❤️ I LOVE YOU DAD ❤️
+<br>
+Thank You For Everything
+</div>
+
+</section>
+
+<footer>
+
+Made With ❤️ By Sunny
+
+<br><br>
+
+For My Hero - Narayana
+
+</footer>
+
+<script>
+
+let text=`Dear Dad,
+
+Happy Father's Day!
+
+You have always been my strength, my guide, and my biggest supporter.
+
+Every sacrifice you made,
+every lesson you taught,
+and every moment you stood beside me has shaped me into who I am today.
+
+No matter how old I grow,
+I will always look up to you.
+
+Thank you for believing in me,
+protecting me,
+and loving me unconditionally.
+
+You are not just my father.
+
+You are my hero.
+
+I am proud to be your son.
+
+I love you Dad ❤️
+
+- Your Son,
+Sunny`;
+
+let i=0;
+
+function typeWriter(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeWriter,40);
+}
+}
+
+typeWriter();
+
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.top="100vh";
+heart.style.fontSize=(20+Math.random()*25)+"px";
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+
+},400);
+
+function surprise(){
+
+document.getElementById("surpriseMessage").style.display="block";
+
+for(let i=0;i<80;i++){
+
+let heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.top=Math.random()*100+"vh";
+
+heart.style.fontSize=(20+Math.random()*40)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+}
+}
+</script>
+
+</body>
+</html>
